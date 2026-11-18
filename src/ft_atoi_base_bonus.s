@@ -1,11 +1,6 @@
 section .text
 	global ft_atoi_base
-	global _check_base
 	extern ft_strlen
-	global _get_value
-	global _is_whitespace
-	global _is_invalide_char
-	global _check_char
 
 _check_base:
 	test rdi, rdi
@@ -77,19 +72,19 @@ _get_value:
 
 
 ft_atoi_base:
-	mov rdx, rdi ; num dans rdx
-	mov rdi, rsi ; base dans rdi
+	mov rdx, rdi
+	mov rdi, rsi
 	call _check_base
 	cmp rax, 0
 	jl .error
 	call ft_strlen
 	cmp rax, 2
 	jl .error
-	mov rcx, rax ; mov baselen in rcx
+	mov rcx, rax
 .init:
-	mov r9, rdx ;num dans r9
-	mov rsi, rdi; base dans rsi 
-	mov r8, 0 ; res
+	mov r9, rdx
+	mov rsi, rdi
+	mov r8, 0
 .loop:
 	mov rax, r8
 	mul rcx
