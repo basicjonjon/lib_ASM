@@ -23,6 +23,7 @@ int main(void)
     ft_list_push_front(&head, "hello world ! (le 2)");
 
     printf("%s\n", (char *)head->data);
+    printf("list size %i\n", ft_list_size(head));
 
     // char *test = ft_list_get_data(&head);
     // t_list *l = ft_list_get_next(&head); 
