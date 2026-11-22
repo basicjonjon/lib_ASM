@@ -15,15 +15,42 @@ int main(void)
     // l2.next = NULL;
 
     t_list list;
-    t_list *head = &list;
+    t_list *test;
+    t_list *head;
     
-    list.data = "test\0";
+    list.data = "3\0";
     list.next = NULL;
-    ft_list_push_front(&head, "hello world !");
-    ft_list_push_front(&head, "hello world ! (le 2)");
+    
+    head = &list;
+    
+    
+    // ft_list_push_front(&head, "2");
+    ft_list_push_front(&head, "4");
 
-    printf("%s\n", (char *)head->data);
-    printf("list size %i\n", ft_list_size(head));
+    
+    test = head;
+    while (test != NULL)
+    {
+        printf("data %s\n", (char *)test->data);
+        test = test->next;
+    }
+    test = head;
+    printf("check list %i\n",_check_list(test, ft_strcmp));
+    
+    int res = ft_list_sort(&head, ft_strcmp);
+
+    test = head;
+    printf("%i\n",res);
+    while (test != NULL)
+    {
+        printf("data %s\n", (char *)test->data);
+        test = test->next;
+    }
+
+    // printf("%s\n", (char *)head->data);
+    // printf("list size %i\n", ft_list_size(head));
+
+    
 
     // char *test = ft_list_get_data(&head);
     // t_list *l = ft_list_get_next(&head); 

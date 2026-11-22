@@ -12,10 +12,11 @@ FILES= ft_strlen \
 		ft_strdup \
 		ft_atoi_base_bonus \
 		ft_list_push_front_bonus \
-		ft_list_size_bonus
+		ft_list_size_bonus \
+		ft_list_sort_bonus
 
 COMP_C= cc
-COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc
+COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc -std=c17
 
 COMP= nasm
 COMP_FLAG= -f elf64 
