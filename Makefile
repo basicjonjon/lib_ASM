@@ -10,7 +10,8 @@ FILES= ft_strlen \
 		ft_write \
 		ft_read \
 		ft_strdup \
-		ft_atoi_base_bonus
+		ft_atoi_base_bonus \
+		ft_list_push_front_bonus
 
 COMP_C= cc
 COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc

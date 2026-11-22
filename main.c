@@ -10,17 +10,38 @@
 
 int main(void)
 {
-    printf("atoibase %d\n",ft_atoi_base("0A", "0123456789ABCDEF"));
-    printf("atoibase %d\n",ft_atoi_base("1010", "01"));
-    printf("atoibase %d\n",ft_atoi_base("10", "0123456789"));
-    printf("atoibase %d\n",ft_atoi_base("42", "0123456789"));
-    printf("atoibase %d\n",ft_atoi_base("101010", "01"));
+    // t_list l2;
+    // l2.data = "test2\0";
+    // l2.next = NULL;
 
-    printf("atoibase %d\n",ft_atoi_base("0A", "0123456+789ABCDEF"));
-    printf("atoibase %d\n",ft_atoi_base("1010", "011"));
-    printf("atoibase %d\n",ft_atoi_base("1", "\t1"));
-    printf("atoibase %d\n",ft_atoi_base("10", "1"));
+    t_list list;
+    t_list *head = &list;
+    
+    list.data = "test\0";
+    list.next = NULL;
+    ft_list_push_front(&head, "hello world !");
+    ft_list_push_front(&head, "hello world ! (le 2)");
+
+    printf("%s\n", (char *)head->data);
+
+    // char *test = ft_list_get_data(&head);
+    // t_list *l = ft_list_get_next(&head); 
+    
 }
+
+// int main(void)
+// {
+//     printf("atoibase %d\n",ft_atoi_base("0A", "0123456789ABCDEF"));
+//     printf("atoibase %d\n",ft_atoi_base("1010", "01"));
+//     printf("atoibase %d\n",ft_atoi_base("10", "0123456789"));
+//     printf("atoibase %d\n",ft_atoi_base("42", "0123456789"));
+//     printf("atoibase %d\n",ft_atoi_base("101010", "01"));
+
+//     printf("atoibase %d\n",ft_atoi_base("0A", "0123456+789ABCDEF"));
+//     printf("atoibase %d\n",ft_atoi_base("1010", "011"));
+//     printf("atoibase %d\n",ft_atoi_base("1", "\t1"));
+//     printf("atoibase %d\n",ft_atoi_base("10", "1"));
+// }
 
 // static int sign(int x)
 // {
@@ -137,7 +158,6 @@ int main(void)
 //     fflush(stdout);
 //     n = write(0, dest, ft_strlen(str));
 //     printf("\n\033[0m| \033[34m%ld\033[0m\n", n);
-
 // }
 
 // int main(int ac, char **av)
