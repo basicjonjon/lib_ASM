@@ -13,7 +13,8 @@ FILES= ft_strlen \
 		ft_atoi_base_bonus \
 		ft_list_push_front_bonus \
 		ft_list_size_bonus \
-		ft_list_sort_bonus
+		ft_list_sort_bonus \
+		ft_list_remove_if_bonus
 
 COMP_C= cc
 COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc -std=c17

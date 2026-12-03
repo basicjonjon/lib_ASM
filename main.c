@@ -8,60 +8,56 @@
 #include <unistd.h>
 
 
+void *new_int(int value)
+{
+    int *ptr = malloc(sizeof(int));
+
+    if (!ptr)
+        return NULL;
+    *ptr = value;
+    return ptr;
+}
+
+int ft_cmp(void *v1, void *v2)
+{
+    return (*(int *)v1 != *(int *)v2);
+}
+
+void ft_free(void *ptr)
+{
+    free(ptr);
+}
+
 int main(void)
 {
-    // t_list l2;
-    // l2.data = "test2\0";
-    // l2.next = NULL;
-
-    t_list list;
+    t_list *head = NULL;
     t_list *test;
-    t_list *head;
-    
-    list.data = "8\0";
-    list.next = NULL;
-    
-    head = &list;
-    
-    
-    // ft_list_push_front(&head, "2");
-    ft_list_push_front(&head, "3\0");
-    ft_list_push_front(&head, "4\0");
-    ft_list_push_front(&head, "9\0");
+    int ref = 26;
 
-    ft_list_push_front(&head, "14\0");
+    ft_list_push_front(&head, new_int(8));
+    ft_list_push_front(&head, new_int(3));
+    ft_list_push_front(&head, new_int(4));
+    ft_list_push_front(&head, new_int(9));
+    ft_list_push_front(&head, new_int(14));
+    ft_list_push_front(&head, new_int(8));
 
-    ft_list_push_front(&head, "8\0");
-
-
-
-    
     test = head;
     while (test != NULL)
     {
-        printf("data %s\n", (char *)test->data);
+        printf("data %d\n", *(int *)test->data);
         test = test->next;
     }
-    // printf("check list %i\n",_check_list(test, ft_strcmp));
-    test = head;
-    // int res = _is_sort(test, ft_strcmp);
-    printf("ft_list_sort = %i\n", ft_list_sort(&test, ft_strcmp));
-    
+
+    ft_list_remov_if(&head, &ref, ft_cmp, ft_free);
+
+    printf("\n");
+
     test = head;
     while (test != NULL)
     {
-        printf("data %s\n", (char *)test->data);
+        printf("data %d\n", *(int *)test->data);
         test = test->next;
     }
-
-    // printf("%s\n", (char *)head->data);
-    // printf("list size %i\n", ft_list_size(head));
-
-    
-
-    // char *test = ft_list_get_data(&head);
-    // t_list *l = ft_list_get_next(&head); 
-    
 }
 
 // int main(void)
