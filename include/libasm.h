@@ -6,7 +6,7 @@
 /*   By: jle-doua <jle-doua@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 18:10:10 by jle-doua          #+#    #+#             */
-/*   Updated: 2026/11/22 21:55:10 by jle-doua         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:07:57 by jle-doua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,9 @@ unsigned int ft_list_size(t_list *begin_list);
 
 int ft_list_sort(t_list **begin_list, int (*cmp)());
 
-int _check_list(t_list *list, int (*cmp)(const char *, const char *));
+int _is_sort(t_list *list, int (*cmp)(const char *, const char *));
+
+// int _check_list(t_list *list, int (*cmp)(const char *, const char *));
 
 
 // char *ft_list_get_data(t_list **begin_list);

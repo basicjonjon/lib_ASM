@@ -18,14 +18,22 @@ int main(void)
     t_list *test;
     t_list *head;
     
-    list.data = "3\0";
+    list.data = "8\0";
     list.next = NULL;
     
     head = &list;
     
     
     // ft_list_push_front(&head, "2");
-    ft_list_push_front(&head, "4");
+    ft_list_push_front(&head, "3\0");
+    ft_list_push_front(&head, "4\0");
+    ft_list_push_front(&head, "9\0");
+
+    ft_list_push_front(&head, "14\0");
+
+    ft_list_push_front(&head, "8\0");
+
+
 
     
     test = head;
@@ -34,13 +42,12 @@ int main(void)
         printf("data %s\n", (char *)test->data);
         test = test->next;
     }
+    // printf("check list %i\n",_check_list(test, ft_strcmp));
     test = head;
-    printf("check list %i\n",_check_list(test, ft_strcmp));
+    // int res = _is_sort(test, ft_strcmp);
+    printf("ft_list_sort = %i\n", ft_list_sort(&test, ft_strcmp));
     
-    int res = ft_list_sort(&head, ft_strcmp);
-
     test = head;
-    printf("%i\n",res);
     while (test != NULL)
     {
         printf("data %s\n", (char *)test->data);
