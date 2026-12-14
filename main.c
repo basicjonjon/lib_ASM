@@ -18,28 +18,42 @@ void *new_int(int value)
     return ptr;
 }
 
-int ft_cmp(void *v1, void *v2)
+int ft_cmp(void *a, void *b)
 {
-    return (*(int *)v1 != *(int *)v2);
+    return (*(int *)a != *(int *)b);
 }
 
 void ft_free(void *ptr)
 {
     free(ptr);
 }
+void free_lst(t_list **list)
+{
+    t_list *next;
+    while (*list)
+    {
+        next = (*list)->next;
+        ft_free((*list)->data);
+        free((*list));
+        *list = next;
+    }
+}
 
 int main(void)
 {
     t_list *head = NULL;
     t_list *test;
-    int ref = 26;
-
+    int ref = 8;
+    ft_list_push_front(&head, new_int(26));
     ft_list_push_front(&head, new_int(8));
     ft_list_push_front(&head, new_int(3));
+    ft_list_push_front(&head, new_int(26));
     ft_list_push_front(&head, new_int(4));
+    ft_list_push_front(&head, new_int(26));
+    ft_list_push_front(&head, new_int(26));
     ft_list_push_front(&head, new_int(9));
     ft_list_push_front(&head, new_int(14));
-    ft_list_push_front(&head, new_int(8));
+    ft_list_push_front(&head, new_int(26));
 
     test = head;
     while (test != NULL)
@@ -48,9 +62,9 @@ int main(void)
         test = test->next;
     }
 
-    ft_list_remov_if(&head, &ref, ft_cmp, ft_free);
+    int res = ft_list_remov_if(&head, &ref, ft_cmp, ft_free);
 
-    printf("\n");
+    printf("\n%i\n", res);
 
     test = head;
     while (test != NULL)
@@ -58,6 +72,7 @@ int main(void)
         printf("data %d\n", *(int *)test->data);
         test = test->next;
     }
+    free_lst(&head);
 }
 
 // int main(void)

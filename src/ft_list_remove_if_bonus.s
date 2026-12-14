@@ -12,20 +12,72 @@ struc t_list
 endstruc
 
 ft_list_remov_if:
-	push r12 ;act node
+	push r12 ;act_node
 	push r13 ;data ref
 	push r14 ;cmp funct
 	push r15 ;free func
 	push rbx ;head
-
-.error:
+	push rbp ;stock
+.init:
+	mov r12, [rdi]
+	mov r13, rsi
+	mov r14, rdx
+	mov r15, rcx
+	mov rbx, rdi
+.first_node_check:
+	mov rdi, [r12 + t_list.data]
+	mov rsi, r13
+	call r14
+	test rax, rax
+	jnz .next
+.del_first_node:
+	mov rdi, [r12 + t_list.next]
+	mov [rbx], rdi 
+	mov rdi, [r12 + t_list.data]
+	call r15
+	mov rdi, r12
+	call free
+	mov r12, [rbx]
+	jmp .first_node_check
+.loop:
+.next:
+	mov r11, r12; stock previous node
+	mov r12, [r12 + t_list.next]
+	test r12, r12
+	jz .end
+.check_node:
+	mov rdi, [r12 + t_list.data]
+	mov rsi, r13
+	call r14
+	test rax, rax
+	jnz .next
+.del_node:
+	mov rbp, [r12 + t_list.next]
+	mov [r11 + t_list.next], rbp
+	mov rdi, [r12 + t_list.data]
+	call r15
+	mov rdi, r12
+	call free
+	mov r12, rbp
+	test r12, r12
+	jz .end
+	jmp .check_node
 .end:
+	pop rbp
 	pop rbx
 	pop r15
 	pop r14
 	pop r13
 	pop r12
 	ret
+
+
+
+
+
+
+
+
 
 
 
