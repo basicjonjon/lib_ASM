@@ -43,7 +43,7 @@ int main(void)
 {
     t_list *head = NULL;
     t_list *test;
-    int ref = 8;
+    int ref = 26;
     ft_list_push_front(&head, new_int(26));
     ft_list_push_front(&head, new_int(8));
     ft_list_push_front(&head, new_int(3));
@@ -62,9 +62,9 @@ int main(void)
         test = test->next;
     }
 
-    int res = ft_list_remov_if(&head, &ref, ft_cmp, ft_free);
+    ft_list_remov_if(&head, &ref, ft_cmp, ft_free);
 
-    printf("\n%i\n", res);
+    printf("\n");
 
     test = head;
     while (test != NULL)

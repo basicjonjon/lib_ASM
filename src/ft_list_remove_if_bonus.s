@@ -1,10 +1,6 @@
 section .text
 	global ft_list_remov_if
 	extern free
-;t_list **begin_list, 
-;void *data_ref, 
-;int (*cmp)(), 
-;void (*free_fct)(void *)
 
 struc t_list
     .data: resq 1
@@ -12,12 +8,12 @@ struc t_list
 endstruc
 
 ft_list_remov_if:
-	push r12 ;act_node
-	push r13 ;data ref
-	push r14 ;cmp funct
-	push r15 ;free func
-	push rbx ;head
-	push rbp ;stock
+	push r12
+	push r13
+	push r14
+	push r15
+	push rbx
+	push rbp
 .init:
 	mov r12, [rdi]
 	mov r13, rsi
@@ -41,7 +37,7 @@ ft_list_remov_if:
 	jmp .first_node_check
 .loop:
 .next:
-	mov r11, r12; stock previous node
+	mov r11, r12
 	mov r12, [r12 + t_list.next]
 	test r12, r12
 	jz .end
