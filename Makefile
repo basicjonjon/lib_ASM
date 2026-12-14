@@ -10,11 +10,13 @@ FILES= ft_strlen \
 		ft_write \
 		ft_read \
 		ft_strdup \
-		ft_atoi_base_bonus \
-		ft_list_push_front_bonus \
-		ft_list_size_bonus \
-		ft_list_sort_bonus \
-		ft_list_remove_if_bonus
+		
+
+FILES_BONUS= ft_atoi_base \
+		ft_list_push_front \
+		ft_list_size \
+		ft_list_sort \
+		ft_list_remove_if
 
 COMP_C= cc
 COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc -std=c17
@@ -30,12 +32,17 @@ LINKER_FLAG=
 
 OBJS_FOLDER= obj
 SRCS_FOLDER= src
+SRCS_BONUS_FOLDER= src_bonus
 
 OBJ_EXT= .o
 SRC_EXT= .s
 
 OBJS_FILES= $(addprefix $(OBJS_FOLDER)/, $(addsuffix $(OBJ_EXT),$(FILES)))
+OBJS_FILES_BONUS= $(addprefix $(OBJS_FOLDER)/, $(addsuffix $(OBJ_EXT),$(FILES_BONUS)))
+SRC_FILES_BONUS= $(addprefix $(SRCS_BONUS_FOLDER)/, $(addsuffix $(SRC_EXT),$(FILES_BONUS)))
 
+
+#mandatory
 $(OBJS_FOLDER)/%$(OBJ_EXT): $(SRCS_FOLDER)/%$(SRC_EXT)
 	@mkdir -p $(OBJS_FOLDER)
 	@$(COMP) $(COMP_FLAG) $^ -o $@
@@ -43,21 +50,31 @@ $(OBJS_FOLDER)/%$(OBJ_EXT): $(SRCS_FOLDER)/%$(SRC_EXT)
 
 #for lib
 $(NAME): $(OBJS_FILES)
-	@$(AR) $(AR_FLAG) src/$@ $^
+	@$(AR) $(AR_FLAG) $@ $^
 	@echo "$@ : [READY]"
+
+#bonus
+$(OBJS_FOLDER)/%$(OBJ_EXT): $(SRCS_BONUS_FOLDER)/%$(SRC_EXT)
+	@mkdir -p $(OBJS_FOLDER)
+	@$(COMP) $(COMP_FLAG) $< -o $@
+	@echo "$< : [OK]"
+
+bonus: $(NAME) $(OBJS_FILES_BONUS)
+	@$(AR) $(AR_FLAG) $(NAME) $(OBJS_FILES_BONUS)
+	@echo "$(NAME) : [BONUS READY]"
 
 #for link
 # $(NAME): $(OBJS_FILES)
 # 	@$(LINKER) $(LINKER_FLAG) $< -o $@
 # 	@echo "$@ : [READY]"
 
-all: re main test
+all: re bonus main test
 
-re: fclean $(NAME) 
+re: fclean $(NAME)
 
 main:
-	@$(COMP_C) $(COMP_C_FLAG) $(MAIN) ./src/$(NAME) -o $(EXE)
-	@echo "test : $(EXE) : [OK]"
+	@$(COMP_C) $(COMP_C_FLAG) $(MAIN) ./$(NAME) -o $(EXE)
+	@echo "$(EXE) : [OK]"
 
 test: re main
 	@echo "[START] $(NAME)"
@@ -70,8 +87,8 @@ clean:
 	@echo "[OBJ DELETED]"
 
 fclean: clean
-	@rm -rf src/$(NAME)
+	@rm -rf $(NAME)
 	@rm -rf $(EXE)
 	@echo "[EXE DELETED]"
 
-.PHONY: all re main test clean fclean
+.PHONY: all re main test clean fclean bonus

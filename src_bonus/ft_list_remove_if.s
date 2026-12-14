@@ -1,5 +1,5 @@
 section .text
-	global ft_list_remov_if
+	global ft_list_remove_if
 	extern free
 
 struc t_list
@@ -7,7 +7,7 @@ struc t_list
     .next: resq 1
 endstruc
 
-ft_list_remov_if:
+ft_list_remove_if:
 	push r12
 	push r13
 	push r14
