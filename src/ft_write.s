@@ -2,19 +2,19 @@ section .text
 	global ft_write
 	extern __errno_location
 
+
 ft_write:
-	mov rax, 1
-	syscall
-	cmp rax, 0
-	jl .error
-	jmp .end
+    mov eax, 1          ; set the write syscall number
+    syscall             ; execute the syscall
+    test rax, rax       ; check the sign of the return value
+    js .error           ; jump if the return value is negative
+    ret
 .error:
-	neg rax
-	push rax
-	call __errno_location wrt ..plt
-	pop rdx
-	mov [rax], edx
-	mov rax, -1
-.end:
-	ret
+    neg eax             ; convert the error code to a positive value
+    push rax            ; save the error code and align the stack
+    call __errno_location wrt ..plt ; get errno address
+    pop rdx             ; restore the error code
+    mov [rax], edx      ; store the error code in errno
+    mov rax, -1         ; return -1
+    ret
 

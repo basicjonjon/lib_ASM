@@ -3,7 +3,8 @@ EXE= libasm
 TEST_ARGS=
 
 
-MAIN= main.c
+MAIN_M= main_mandatory.c
+
 FILES= ft_strlen \
 		ft_strcpy \
 		ft_strcmp \
@@ -19,7 +20,7 @@ FILES_BONUS= ft_atoi_base \
 		ft_list_remove_if
 
 COMP_C= cc
-COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc -std=c17
+COMP_C_FLAG= -Wall -Werror -Wextra -Iinclude -Lsrc
 
 COMP= nasm
 COMP_FLAG= -f elf64 
@@ -73,7 +74,7 @@ all: re bonus main test
 re: fclean $(NAME)
 
 main:
-	@$(COMP_C) $(COMP_C_FLAG) $(MAIN) ./$(NAME) -o $(EXE)
+	@$(COMP_C) $(COMP_C_FLAG) $(MAIN_M) ./$(NAME) -o $(EXE)
 	@echo "$(EXE) : [OK]"
 
 test: re main
