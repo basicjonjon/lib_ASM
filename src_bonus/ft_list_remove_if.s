@@ -23,16 +23,22 @@ ft_list_remove_if:
 .first_node_check:
 	mov rdi, [r12 + t_list.data]
 	mov rsi, r13
+	sub rsp, 8
 	call r14
+	add rsp, 8
 	test rax, rax
 	jnz .next
 .del_first_node:
 	mov rdi, [r12 + t_list.next]
 	mov [rbx], rdi 
 	mov rdi, [r12 + t_list.data]
+	sub rsp, 8
 	call r15
+	add rsp, 8
 	mov rdi, r12
+	sub rsp, 8
 	call free
+	add rsp, 8
 	mov r12, [rbx]
 	jmp .first_node_check
 .loop:
@@ -44,16 +50,28 @@ ft_list_remove_if:
 .check_node:
 	mov rdi, [r12 + t_list.data]
 	mov rsi, r13
+	sub rsp, 8
+	add rsp, 8
 	call r14
+	sub rsp, 8
+	add rsp, 8
 	test rax, rax
 	jnz .next
 .del_node:
 	mov rbp, [r12 + t_list.next]
 	mov [r11 + t_list.next], rbp
 	mov rdi, [r12 + t_list.data]
+	sub rsp, 8
+	add rsp, 8
 	call r15
+	sub rsp, 8
+	add rsp, 8
 	mov rdi, r12
+	sub rsp, 8
+	add rsp, 8
 	call free
+	sub rsp, 8
+	add rsp, 8
 	mov r12, rbp
 	test r12, r12
 	jz .end

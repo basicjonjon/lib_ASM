@@ -3,7 +3,8 @@ EXE= libasm
 TEST_ARGS=
 
 
-MAIN_M= main_mandatory.c
+MAIN_M= main_test.c 
+#main_mandatory.c
 
 FILES= ft_strlen \
 		ft_strcpy \
