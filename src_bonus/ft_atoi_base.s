@@ -45,11 +45,11 @@ _is_white_space:
 ;===========================================================;
 ; int _check_base(char *str)					   			;
 ;===========================================================;
-_base_is_correct:
-.loop:
-	mov rsi, rdi
-	lodsb
-	mov dil, al
+; _base_is_correct:
+; .loop:
+; 	mov rsi, rdi
+; 	lodsb
+; 	mov dil, al
 	
 
 
