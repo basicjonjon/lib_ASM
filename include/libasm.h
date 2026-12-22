@@ -6,7 +6,7 @@
 /*   By: jle-doua <jle-doua@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 18:10:10 by jle-doua          #+#    #+#             */
-/*   Updated: 2026/12/14 20:19:00 by jle-doua         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:00:33 by jle-doua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int ft_strcmp(const char *s1, const char *s2);
 ssize_t ft_write(int fd, const void *buf, size_t nbyte);
 ssize_t ft_read(int fd, void *buf, size_t count);
 char *ft_strdup(const char *s);
+
 int ft_atoi_base(char *str, char *base);
 void ft_list_push_front(t_list **begin_list, void *data);
 unsigned int ft_list_size(t_list *begin_list);

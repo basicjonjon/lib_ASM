@@ -6,6 +6,9 @@ struc t_list
     .next: resq 1
 endstruc
 
+;===========================================================;
+; unsigned int ft_list_size(t_list *begin_list)				;
+;===========================================================;
 ft_list_size:
 	mov rdx, rdi
 	mov rax, 0

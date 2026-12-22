@@ -1,9 +1,13 @@
 NAME= libasm.a
-EXE= libasm
+EXE_M= test_mandatory
+EXE_B= test_bonus
+
 TEST_ARGS=
 
 
-MAIN_M= main_test.c 
+MAIN_M= main_mandatory.c
+MAIN_B= main_bonus.c
+
 #main_mandatory.c
 
 FILES= ft_strlen \
@@ -74,14 +78,23 @@ all: re bonus main test
 
 re: fclean $(NAME)
 
-main:
-	@$(COMP_C) $(COMP_C_FLAG) $(MAIN_M) ./$(NAME) -o $(EXE)
-	@echo "$(EXE) : [OK]"
+main_mandatory:
+	@$(COMP_C) $(COMP_C_FLAG) $(MAIN_M) ./$(NAME) -o $(EXE_M)
+	@echo "$(EXE_M) : [OK]"
 
-test: re main
-	@echo "[START] $(NAME)"
+main_bonus:
+	@$(COMP_C) $(COMP_C_FLAG) $(MAIN_B) ./$(NAME) -o $(EXE_B)
+	@echo "$(EXE_B) : [OK]"
+
+test_mandatory: re main_mandatory
+	@echo "[START] $(EXE_M)"
 	@echo " "
-	@./$(EXE) $(TEST_ARGS)
+	@./$(EXE_M) $(TEST_ARGS)
+
+test_bonus: re main_bonus
+	@echo "[START] $(EXE_B)"
+	@echo " "
+	@./$(EXE_B) $(TEST_ARGS)
 
 clean:
 	@rm -rf $(OBJS_FOLDER)
@@ -90,7 +103,8 @@ clean:
 
 fclean: clean
 	@rm -rf $(NAME)
-	@rm -rf $(EXE)
+	@rm -rf $(EXE_M)
+	@rm -rf $(EXE_B)
 	@echo "[EXE DELETED]"
 
 .PHONY: all re main test clean fclean bonus

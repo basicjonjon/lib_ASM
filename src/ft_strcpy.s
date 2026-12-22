@@ -1,6 +1,9 @@
 section .text
 	global ft_strcpy
 
+;===========================================================;
+; char *ft_strcpy(char *dest, const char *src)				;
+;===========================================================;
 ft_strcpy:
 	mov rax, rdi	; save the address of destination string in return register
 .loop:

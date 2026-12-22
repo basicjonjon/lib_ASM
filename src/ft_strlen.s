@@ -1,6 +1,9 @@
 section .text
 	global ft_strlen
 
+;===========================================================;
+; size_t ft_strlen(const char *str)							;
+;===========================================================;
 ft_strlen:
 	xor eax, eax 			; set rax to 0 for counter
 	jmp .check				; go to .check

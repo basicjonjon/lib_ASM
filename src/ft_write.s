@@ -2,7 +2,9 @@ section .text
 	global ft_write
 	extern __errno_location
 
-
+;===========================================================;
+; ssize_t ft_write(int fd, const void *buf, size_t nbyte)	;
+;===========================================================;
 ft_write:
     mov eax, 1          ; set the write syscall number
     syscall             ; execute the syscall

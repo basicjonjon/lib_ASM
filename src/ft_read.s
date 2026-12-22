@@ -2,6 +2,9 @@ section .text
 	global ft_read
 	extern __errno_location
 
+;===========================================================;
+; ssize_t ft_read(int fd, void *buf, size_t count)			;
+;===========================================================;
 ft_read:
 	xor eax, eax	; set rax to 0 for the read syscall
 	syscall			; call read

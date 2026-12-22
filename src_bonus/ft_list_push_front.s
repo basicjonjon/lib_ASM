@@ -7,6 +7,9 @@ struc t_list
     .next: resq 1
 endstruc
 
+;===========================================================;
+; void ft_list_push_front(t_list **begin_list, void *data)	;
+;===========================================================;
 ft_list_push_front:
 	push rdi
 	push [rdi]

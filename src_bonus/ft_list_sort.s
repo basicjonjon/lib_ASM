@@ -6,6 +6,9 @@ struc t_list
     .next: resq 1
 endstruc
 
+;===========================================================;
+; int ft_list_sort(t_list **begin_list, int (*cmp)())		;
+;===========================================================;
 _is_sort:
 	push r12
 	push r13

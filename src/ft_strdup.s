@@ -3,6 +3,9 @@ section .text
 	extern ft_strlen
 	extern malloc
 
+;===========================================================;
+; char *ft_strdup(const char *s)							;
+;===========================================================;
 ft_strdup:
 	push rdi		; save string in stack
 .get_length:

@@ -76,36 +76,36 @@ int main(void)
 	printf("10 %i\n", ft_atoi_base("101", "012"));
 
 	printf("\n--- Invalid characters ---\n");
-printf("42 %i\n", ft_atoi_base("42abc", "0123456789"));
-printf("0 %i\n", ft_atoi_base("abc42", "0123456789"));
-printf("42 %i\n", ft_atoi_base("42 12", "0123456789"));
-printf("42 %i\n", ft_atoi_base("42-12", "0123456789"));
-printf("42 %i\n", ft_atoi_base("42+12", "0123456789"));
-printf("5 %i\n", ft_atoi_base("101210", "01"));
-printf("255 %i\n", ft_atoi_base("FFG", "0123456789ABCDEF"));
-printf("0 %i\n", ft_atoi_base("", "0123456789"));
+	printf("42 %i\n", ft_atoi_base("42abc", "0123456789"));
+	printf("0 %i\n", ft_atoi_base("abc42", "0123456789"));
+	printf("42 %i\n", ft_atoi_base("42 12", "0123456789"));
+	printf("42 %i\n", ft_atoi_base("42-12", "0123456789"));
+	printf("42 %i\n", ft_atoi_base("42+12", "0123456789"));
+	printf("5 %i\n", ft_atoi_base("101210", "01"));
+	printf("255 %i\n", ft_atoi_base("FFG", "0123456789ABCDEF"));
+	printf("0 %i\n", ft_atoi_base("", "0123456789"));
 
-printf("\n--- Invalid bases ---\n");
-printf("0 %i\n", ft_atoi_base("42", ""));
-printf("0 %i\n", ft_atoi_base("42", "0"));
-printf("0 %i\n", ft_atoi_base("42", "01234567890"));
-printf("0 %i\n", ft_atoi_base("42", "0123456789+"));
-printf("0 %i\n", ft_atoi_base("42", "0123456789-"));
-printf("0 %i\n", ft_atoi_base("42", "0123456789 "));
-printf("0 %i\n", ft_atoi_base("42", "0123456789\t"));
-printf("0 %i\n", ft_atoi_base("42", "0123456789\n"));
-printf("0 %i\n", ft_atoi_base("42", "0123456789\f"));
-printf("0 %i\n", ft_atoi_base("42", "oooooo"));
-printf("0 %i\n", ft_atoi_base("42", "loooooo"));
+	printf("\n--- Invalid bases ---\n");
+	printf("0 %i\n", ft_atoi_base("42", ""));
+	printf("0 %i\n", ft_atoi_base("42", "0"));
+	printf("0 %i\n", ft_atoi_base("42", "01234567890"));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789+"));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789-"));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789 "));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789\t"));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789\n"));
+	printf("0 %i\n", ft_atoi_base("42", "0123456789\f"));
+	printf("0 %i\n", ft_atoi_base("42", "oooooo"));
+	printf("0 %i\n", ft_atoi_base("42", "loooooo"));
 
-printf("\n--- Integer limits ---\n");
-printf("2147483647 %i\n",
-    ft_atoi_base("2147483647", "0123456789"));
-printf("-2147483648 %i\n",
-    ft_atoi_base("-2147483648", "0123456789"));
-printf("2147483647 %i\n",
-    ft_atoi_base("7FFFFFFF", "0123456789ABCDEF"));
-printf("-2147483648 %i\n",
-    ft_atoi_base("-80000000", "0123456789ABCDEF"));
+	printf("\n--- Integer limits ---\n");
+	printf("2147483647 %i\n",
+		ft_atoi_base("2147483647", "0123456789"));
+	printf("-2147483648 %i\n",
+		ft_atoi_base("-2147483648", "0123456789"));
+	printf("2147483647 %i\n",
+		ft_atoi_base("7FFFFFFF", "0123456789ABCDEF"));
+	printf("-2147483648 %i\n",
+		ft_atoi_base("-80000000", "0123456789ABCDEF"));
 
 }
